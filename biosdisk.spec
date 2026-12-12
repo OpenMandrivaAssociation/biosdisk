@@ -32,13 +32,14 @@ sed -i 's|/boot/grub|/boot/grub2|g' biosdisk
 %__make
 
 %install
-%make_install
+# %{_sbindir} is /usr/bin. The script stores images in /var/lib/biosdisk.
+%make_install sbindir=%{_sbindir}
 
 %files
 %license COPYING
 %doc README*
 %{_sbindir}/%{name}
-%{_sharedstatedir}/%{name}
+%dir %{_localstatedir}/lib/%{name}
 %{_mandir}/man8/%{name}*
 %{_datadir}/%{name}
 %config(noreplace) %{_sysconfdir}/%{name}.conf
