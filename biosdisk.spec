@@ -13,6 +13,8 @@ Requires: wget
 BuildArch: noarch
 BuildRoot: %{_tmppath}/%{name}-%{version}
 
+BuildRequires:	make
+
 %description
 Biosdisk is a utility that can be used to make a FreeDOS floppy boot image
 that can be used to flash a Dell system BIOS with Linux.
